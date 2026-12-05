@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaanbal Aventura | Turismo de Aventura Sustentable en Quintana Roo</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Montserrat (encabezados con fuerza) e Inter (legibilidad) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome para iconografía de aventura -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        selva: {
+                            900: '#0B2B26',
+                            800: '#163832',
+                            700: '#235347',
+                            600: '#2E6F5E',
+                        },
+                        caribe: {
+                            500: '#0D9488',
+                            400: '#2DD4BF',
+                            100: '#CCFBF1',
+                        },
+                        arena: {
+                            50: '#FAF8F5',
+                            100: '#F3EFE6',
+                            200: '#E5DEC9',
+                            800: '#5C4D3C',
+                        },
+                        cta: {
+                            500: '#F97316',
+                            600: '#EA580C',
+                            amber: '#F59E0B',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos personalizados mínimos complementarios a Tailwind */
+        .tab-active {
+            border-bottom: 3px solid #F97316;
+            color: #F97316;
+            font-weight: 700;
+        }
+        .hero-overlay {
+            background: linear-gradient(135deg, rgba(11, 43, 38, 0.88) 0%, rgba(22, 56, 50, 0.72) 50%, rgba(13, 148, 136, 0.55) 100%);
+        }
+        /* Animación suave para cambios de vista */
+        .fade-in {
+            animation: fadeIn 0.35s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-arena-50 text-slate-800 font-sans antialiased flex flex-col min-h-screen">
+
+    <!-- ==================== NAVEGACIÓN PRINCIPAL (ESTILO GOOGLE SITES PROFESIONAL) ==================== -->
+    <header class="sticky top-0 z-50 bg-selva-900 text-white shadow-lg border-b border-selva-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logotipo y Nombre de la Agencia -->
+                <div class="flex items-center space-x-3 cursor-pointer" onclick="navigateTo('inicio')">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-caribe-400 to-cta-500 flex items-center justify-center shadow-md">
+                        <i class="fa-solid fa-compass text-selva-900 text-2xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-heading font-black text-xl tracking-tight block leading-none text-white">KAANBAL</span>
+                        <span class="text-xs font-semibold tracking-widest text-caribe-400 uppercase">Aventura & Arrecifes</span>
+                    </div>
+                </div>
+
+                <!-- Menú Desktop (6 Secciones Requeridas) -->
+                <nav class="hidden lg:flex space-x-6 text-sm font-medium">
+                    <button onclick="navigateTo('inicio')" id="nav-inicio" class="nav-btn py-2 hover:text-cta-500 transition tab-active">Inicio</button>
+                    <button onclick="navigateTo('nosotros')" id="nav-nosotros" class="nav-btn py-2 hover:text-cta-500 transition">¿Quiénes Somos?</button>
+                    <button onclick="navigateTo('sustentable')" id="nav-sustentable" class="nav-btn py-2 hover:text-cta-500 transition">Turismo Sustentable</button>
+                    <button onclick="navigateTo('destinos')" id="nav-destinos" class="nav-btn py-2 hover:text-cta-500 transition">Destinos y Experiencias</button>
+                    <button onclick="navigateTo('blog')" id="nav-blog" class="nav-btn py-2 hover:text-cta-500 transition">Blog y Consejos</button>
+                    <button onclick="navigateTo('contacto')" id="nav-contacto" class="nav-btn py-2 hover:text-cta-500 transition">Contacto</button>
+                </nav>
+
+                <!-- Botón CTA Rápido -->
+                <div class="hidden md:flex items-center">
+                    <button onclick="navigateTo('destinos')" class="bg-cta-500 hover:bg-cta-600 text-white font-heading font-bold text-xs uppercase tracking-wider px-5 py-3 rounded-xl shadow-md transition transform hover:scale-105">
+                        Explorar 5 Disciplinas
+                    </button>
+                </div>
+
+                <!-- Botón Menú Móvil -->
+                <div class="lg:hidden flex items-center">
+                    <button onclick="toggleMobileMenu()" class="text-white p-2 rounded-lg hover:bg-selva-800 focus:outline-none" aria-label="Abrir menú">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Desplegable Móvil -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-selva-800 border-t border-selva-700 px-4 pt-2 pb-4 space-y-1">
+            <button onclick="navigateTo('inicio'); toggleMobileMenu()" class="block w-full text-left px-3 py-3 rounded-lg text-base font-semibold hover:bg-selva-700">1. Inicio</button>
+            <button onclick="navigateTo('nosotros'); toggleMobileMenu()" class="block w-full text-left px-3 py-3 rounded-lg text-base font-semibold hover:bg-selva-700">2. ¿Quiénes Somos?</button>
+            <button onclick="navigateTo('sustentable'); toggleMobileMenu()" class="block w-full text-left px-3 py-3 rounded-lg text-base font-semibold hover:bg-selva-700">3. Turismo Sustentable</button>
+            <button onclick="navigateTo('destinos'); toggleMobileMenu()" class="block w-full text-left px-3 py-3 rounded-lg text-base font-semibold hover:bg-selva-700">4. Destinos y Experiencias</button>
+            <button onclick="navigateTo('blog'); toggleMobileMenu()" class="block w-full text-left px-3 py-3 rounded-lg text-base font-semibold hover:bg-selva-700">5. Blog y Consejos de Viaje</button>
+            <button onclick="navigateTo('contacto'); toggleMobileMenu()" class="block w-full text-left px-3 py-3 rounded-lg text-base font-semibold hover:bg-selva-700">6. Contacto</button>
+        </div>
+    </header>
+
+    <!-- ==================== CONTENEDOR PRINCIPAL DE VISTAS ==================== -->
+    <main class="flex-grow">
+
+        <!-- =====================================================================
+             SECCIÓN 1: INICIO
+        ====================================================================== -->
+        <section id="sec-inicio" class="page-section fade-in">
+            <!-- Hero Banner -->
+            <div class="relative bg-selva-900 text-white overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1920&q=80" 
+                     onerror="this.src='https://placehold.co/1920x800/0B2B26/2DD4BF?text=Quintana+Roo+Caribe+Mexicano'"
+                     alt="Arrecifes y cenotes de Quintana Roo" 
+                     class="absolute inset-0 w-full h-full object-cover opacity-55">
+                <div class="hero-overlay relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-32">
+                    <div class="max-w-3xl">
+                        <span class="inline-flex items-center gap-2 bg-selva-800/90 border border-caribe-400/40 text-caribe-400 text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-6">
+                            <i class="fa-solid fa-shield-halved"></i> Operadora Certificada NOM-09-TUR-2002 • Quintana Roo
+                        </span>
+                        <h1 class="font-heading font-black text-4xl sm:text-5xl md:text-6xl tracking-tight leading-tight mb-6">
+                            Sumerge tus sentidos en el corazón turquesa del <span class="text-caribe-400">Caribe Mexicano</span>
+                        </h1>
+                        <p class="text-lg sm:text-xl text-arena-100 mb-8 leading-relaxed">
+                            En <strong>Kaanbal Aventura</strong> fusionamos la adrenalina de cinco disciplinas acuáticas y aéreas con la conservación activa del Sistema Arrecifal Mesoamericano y los cenotes sagrados de Quintana Roo.
+                        </p>
+                        <div class="flex flex-wrap gap-4">
+                            <button onclick="navigateTo('destinos')" class="bg-cta-500 hover:bg-cta-600 text-white font-heading font-bold px-8 py-4 rounded-xl shadow-lg transition flex items-center gap-2 text-base">
+                                Descubre Nuestras Expediciones <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                            <button onclick="navigateTo('sustentable')" class="bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/30 text-white font-semibold px-7 py-4 rounded-xl transition">
+                                Compromiso Agenda 2030
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Carrusel Interactivo de Experiencias Destacadas -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 gap-4">
+                    <div>
+                        <span class="text-cta-600 font-bold text-xs uppercase tracking-widest">Catálogo Oficial Quintana Roo</span>
+                        <h2 class="font-heading font-extrabold text-3xl text-selva-900 mt-1">Nuestras 5 Disciplinas de Aventura</h2>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="prevSlide()" class="p-3 rounded-xl bg-arena-200 hover:bg-selva-800 hover:text-white transition" aria-label="Anterior">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+                        <button onclick="nextSlide()" class="p-3 rounded-xl bg-arena-200 hover:bg-selva-800 hover:text-white transition" aria-label="Siguiente">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Visor Carrusel -->
+                <div id="hero-carousel" class="bg-white rounded-3xl shadow-xl overflow-hidden border border-arena-200 grid grid-cols-1 lg:grid-cols-12">
+                    <!-- Se llena dinámicamente con JS -->
+                </div>
+
+                <!-- Indicadores de Seguridad y Confianza -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-16">
+                    <div class="bg-white p-6 rounded-2xl border border-arena-200 shadow-sm">
+                        <div class="w-12 h-12 rounded-xl bg-caribe-100 text-selva-700 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-certificate"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-selva-900">Guías Acreditados</h3>
+                        <p class="text-sm text-slate-600 mt-2">Personal inscrito en el Registro Nacional de Turismo bajo la NOM-09-TUR-2002.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-arena-200 shadow-sm">
+                        <div class="w-12 h-12 rounded-xl bg-amber-100 text-cta-600 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-life-ring"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-selva-900">Seguridad Integral</h3>
+                        <p class="text-sm text-slate-600 mt-2">Protocolos de primeros auxilios en áreas remotas (WFR) y seguros de gastos médicos mayores.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-arena-200 shadow-sm">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-leaf"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-selva-900">Cero Huella Coralina</h3>
+                        <p class="text-sm text-slate-600 mt-2">Uso estricto de filtros solares minerales y control de capacidad de carga en cenotes.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-arena-200 shadow-sm">
+                        <div class="w-12 h-12 rounded-xl bg-sky-100 text-sky-800 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-selva-900">Grupos Reducidos</h3>
+                        <p class="text-sm text-slate-600 mt-2">Atención personalizada con ratios estrictos guía-aventurero para máxima calidad.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SECCIÓN 2: ¿QUIÉNES SOMOS?
+        ====================================================================== -->
+        <section id="sec-nosotros" class="page-section hidden fade-in py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Encabezado -->
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-cta-600 font-bold text-xs uppercase tracking-widest">Nuestra Identidad Corporativa</span>
+                    <h2 class="font-heading font-black text-3xl sm:text-4xl text-selva-900 mt-2">Pasión por la Aventura, Rigor por la Conservación</h2>
+                    <p class="text-slate-600 mt-4 leading-relaxed">
+                        Nacimos como una consultora turística especializada en el diseño de experiencias de naturaleza en el sureste mexicano, consolidándonos en Quintana Roo como referentes en turismo de aventura técnico, seguro y regenerativo.
+                    </p>
+                </div>
+
+                <!-- Misión, Visión y Valores -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                    <div class="bg-selva-900 text-white p-8 rounded-3xl shadow-lg">
+                        <div class="w-12 h-12 rounded-xl bg-caribe-400/20 text-caribe-400 flex items-center justify-center text-2xl mb-5">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-2xl mb-3">Misión</h3>
+                        <p class="text-arena-100 text-sm leading-relaxed">
+                            Diseñar y operar expediciones de turismo de aventura de alto valor interpretativo en Quintana Roo, garantizando la integridad física de nuestros viajeros bajo estrictas normas oficiales mexicanas mientras impulsamos la conservación activa de arrecifes, selvas y cenotes.
+                        </p>
+                    </div>
+
+                    <div class="bg-selva-800 text-white p-8 rounded-3xl shadow-lg">
+                        <div class="w-12 h-12 rounded-xl bg-cta-500/20 text-cta-500 flex items-center justify-center text-2xl mb-5">
+                            <i class="fa-solid fa-eye"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-2xl mb-3">Visión</h3>
+                        <p class="text-arena-100 text-sm leading-relaxed">
+                            Ser la agencia líder en turismo de aventura sustentable del Caribe mexicano para el año 2030, reconocida internacionalmente por nuestro modelo de cero impacto ambiental, excelencia operativa y alianza justa con las comunidades mayas anfitrionas.
+                        </p>
+                    </div>
+
+                    <div class="bg-white border border-arena-200 p-8 rounded-3xl shadow-lg">
+                        <div class="w-12 h-12 rounded-xl bg-amber-100 text-cta-600 flex items-center justify-center text-2xl mb-5">
+                            <i class="fa-solid fa-gem"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-2xl text-selva-900 mb-3">Valores Institucionales</h3>
+                        <ul class="space-y-2.5 text-sm text-slate-700">
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-check text-caribe-500 mt-1"></i> <span><strong>Seguridad Innegociable:</strong> Prevención y protocolos antes que el riesgo innecesario.</span></li>
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-check text-caribe-500 mt-1"></i> <span><strong>Ética Ambiental:</strong> Respeto absoluto a la capacidad de carga ecosistémica.</span></li>
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-check text-caribe-500 mt-1"></i> <span><strong>Profesionalismo Técnico:</strong> Capacitación continua y certificación oficial.</span></li>
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-check text-caribe-500 mt-1"></i> <span><strong>Identidad Local:</strong> Valoración del patrimonio biocultural maya.</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Equipo Directivo y Especialistas -->
+                <div class="bg-white rounded-3xl p-8 sm:p-12 border border-arena-200 shadow-sm">
+                    <div class="mb-10">
+                        <span class="text-caribe-500 font-bold text-xs uppercase tracking-widest">Capital Humano</span>
+                        <h3 class="font-heading font-extrabold text-2xl sm:text-3xl text-selva-900 mt-1">Nuestro Equipo de Especialistas</h3>
+                        <p class="text-slate-600 text-sm mt-2">Profesionales multidisciplinarios comprometidos con la gestión integral de cada expedición.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Integrante 1 -->
+                        <div class="p-6 rounded-2xl bg-arena-50 border border-arena-200 flex items-start gap-4">
+                            <div class="w-14 h-14 rounded-2xl bg-selva-900 text-caribe-400 flex items-center justify-center font-heading font-bold text-lg shrink-0">IV</div>
+                            <div>
+                                <span class="text-xs font-bold uppercase text-cta-600">Coordinación General</span>
+                                <h4 class="font-heading font-bold text-base text-selva-900 mt-0.5">Ingrid Xitlaly De La Vega Contreras</h4>
+                                <p class="text-xs text-slate-600 mt-2">Dirección estratégica, vinculación institucional y supervisión de estándares de calidad en todas las rutas del Caribe.</p>
+                            </div>
+                        </div>
+
+                        <!-- Integrante 2 -->
+                        <div class="p-6 rounded-2xl bg-arena-50 border border-arena-200 flex items-start gap-4">
+                            <div class="w-14 h-14 rounded-2xl bg-selva-800 text-caribe-400 flex items-center justify-center font-heading font-bold text-lg shrink-0">PG</div>
+                            <div>
+                                <span class="text-xs font-bold uppercase text-cta-600">Operaciones y Experiencia del Cliente</span>
+                                <h4 class="font-heading font-bold text-base text-selva-900 mt-0.5">Preciosa Shadday González Linares</h4>
+                                <p class="text-xs text-slate-600 mt-2">Logística de campo, atención personalizada al aventurero, gestión de itinerarios y protocolos de hospitalidad segura.</p>
+                            </div>
+                        </div>
+
+                        <!-- Integrante 3 -->
+                        <div class="p-6 rounded-2xl bg-arena-50 border border-arena-200 flex items-start gap-4">
+                            <div class="w-14 h-14 rounded-2xl bg-emerald-800 text-emerald-200 flex items-center justify-center font-heading font-bold text-lg shrink-0">GO</div>
+                            <div>
+                                <span class="text-xs font-bold uppercase text-emerald-700">Ambiental y Sustentabilidad</span>
+                                <h4 class="font-heading font-bold text-base text-selva-900 mt-0.5">Gabriela Alexandra Olvera Flores</h4>
+                                <p class="text-xs text-slate-600 mt-2">Evaluación de impacto en arrecifes y cenotes, alineación con los ODS 2030 y programas de educación ambiental.</p>
+                            </div>
+                        </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SECCIÓN 3: TURISMO SUSTENTABLE Y AGENDA 2030
+        ====================================================================== -->
+        <section id="sec-sustentable" class="page-section hidden fade-in py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Banner Filosofía -->
+                <div class="bg-gradient-to-r from-selva-900 to-selva-700 rounded-3xl p-8 sm:p-12 text-white mb-12 shadow-xl">
+                    <div class="max-w-3xl">
+                        <span class="bg-caribe-400/20 text-caribe-400 text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full">Brújula de Acción</span>
+                        <h2 class="font-heading font-black text-3xl sm:text-4xl mt-4">Turismo Regenerativo en el Caribe Mexicano</h2>
+                        <p class="text-arena-100 mt-4 leading-relaxed">
+                            Nuestras operaciones se desarrollan en ecosistemas de alta fragilidad biológica: el <strong>Sistema Arrecifal Mesoamericano</strong> (que alberga entre 45 y 56 especies de corales duros con alto valor ecológico) y los sistemas kársticos subterráneos. Por ello, cada actividad está sujeta a capacidad de carga estricta y monitoreo ambiental.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Buenas Prácticas (Sociales, Económicas, Ambientales) -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
+                    <div class="bg-white p-7 rounded-2xl border border-arena-200 shadow-sm">
+                        <div class="text-emerald-600 text-2xl mb-3"><i class="fa-solid fa-seedling"></i></div>
+                        <h3 class="font-heading font-bold text-lg text-selva-900">Buenas Prácticas Ambientales</h3>
+                        <ul class="text-sm text-slate-600 space-y-2 mt-3">
+                            <li>• Prohibición absoluta de bloqueadores químicos; uso exclusivo de licras UV y filtros minerales biodegradables.</li>
+                            <li>• Uso de boyas de amarre certificadas por CONANP para evitar el anclaje sobre formaciones coralinas.</li>
+                            <li>• Protocolo "Basura Cero" y limpieza subacuática mensual en cenotes y playas.</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white p-7 rounded-2xl border border-arena-200 shadow-sm">
+                        <div class="text-caribe-500 text-2xl mb-3"><i class="fa-solid fa-hands-holding-circle"></i></div>
+                        <h3 class="font-heading font-bold text-lg text-selva-900">Compromiso Sociocultural</h3>
+                        <ul class="text-sm text-slate-600 space-y-2 mt-3">
+                            <li>• Respeto a los rituales y permisos comunitarios de las cooperativas ejidales mayas administradoras de cenotes.</li>
+                            <li>• Guías locales bilingües (español, maya e inglés) capacitados en interpretación del patrimonio.</li>
+                            <li>• Sensibilización previa obligatoria (briefing ecológico) antes de cada inmersión o navegación.</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white p-7 rounded-2xl border border-arena-200 shadow-sm">
+                        <div class="text-cta-600 text-2xl mb-3"><i class="fa-solid fa-scale-balanced"></i></div>
+                        <h3 class="font-heading font-bold text-lg text-selva-900">Impacto Económico Justo</h3>
+                        <ul class="text-sm text-slate-600 space-y-2 mt-3">
+                            <li>• El 35% de la tarifa de cada tour se destina directamente al pago de derechos de conservación y cooperativas locales.</li>
+                            <li>• Adquisición de insumos gastronómicos de kilómetro cero para los refrigerios de expedición.</li>
+                            <li>• Transparencia fiscal y contratación formal con prestaciones de ley.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Vinculación con los ODS (UN Tourism - Agenda 2030) -->
+                <div class="bg-white rounded-3xl p-8 sm:p-10 border border-arena-200 shadow-sm mb-12">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+                        <div>
+                            <span class="text-cta-600 font-bold text-xs uppercase tracking-widest">ONU Turismo • Agenda 2030</span>
+                            <h3 class="font-heading font-extrabold text-2xl sm:text-3xl text-selva-900 mt-1">Vinculación con los Objetivos de Desarrollo Sostenible</h3>
+                        </div>
+                        <a href="https://www.untourism.int/es/turismo-agenda-2030" target="_blank" rel="noopener" class="text-xs font-bold text-caribe-500 hover:underline flex items-center gap-1">
+                            Referencia ONU Turismo <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- ODS 14 -->
+                        <div class="rounded-2xl overflow-hidden border border-sky-200 bg-sky-50/50">
+                            <div class="bg-sky-600 text-white p-4 flex items-center justify-between">
+                                <span class="font-heading font-black text-2xl">ODS 14</span>
+                                <i class="fa-solid fa-water text-2xl"></i>
+                            </div>
+                            <div class="p-6">
+                                <h4 class="font-heading font-bold text-base text-sky-950">Vida Submarina</h4>
+                                <p class="text-sm text-slate-700 mt-2 leading-relaxed">
+                                    <strong>¿Cómo lo atendemos?</strong> Protegemos activamente los arrecifes coralinos del Caribe mexicano limitando grupos de buceo a 4 personas por guía, exigiendo flotabilidad neutra certificada y financiando viveros de restauración de coral cuerno de alce (<em>Acropora palmata</em>).
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- ODS 12 -->
+                        <div class="rounded-2xl overflow-hidden border border-amber-200 bg-amber-50/50">
+                            <div class="bg-amber-600 text-white p-4 flex items-center justify-between">
+                                <span class="font-heading font-black text-2xl">ODS 12</span>
+                                <i class="fa-solid fa-recycle text-2xl"></i>
+                            </div>
+                            <div class="p-6">
+                                <h4 class="font-heading font-bold text-base text-amber-950">Producción y Consumo Responsables</h4>
+                                <p class="text-sm text-slate-700 mt-2 leading-relaxed">
+                                    <strong>¿Cómo lo atendemos?</strong> Eliminamos plásticos de un solo uso en todas nuestras embarcaciones y campamentos base, utilizando termos reutilizables de acero inoxidable, empaques compostables y monitoreando el consumo energético en lanchas de esquí acuático.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- ODS 8 -->
+                        <div class="rounded-2xl overflow-hidden border border-rose-200 bg-rose-50/50">
+                            <div class="bg-rose-700 text-white p-4 flex items-center justify-between">
+                                <span class="font-heading font-black text-2xl">ODS 8</span>
+                                <i class="fa-solid fa-briefcase text-2xl"></i>
+                            </div>
+                            <div class="p-6">
+                                <h4 class="font-heading font-bold text-base text-rose-950">Trabajo Decente y Crecimiento Económico</h4>
+                                <p class="text-sm text-slate-700 mt-2 leading-relaxed">
+                                    <strong>¿Cómo lo atendemos?</strong> Fomentamos el turismo sostenible que crea puestos de trabajo dignos para jóvenes y guías de comunidades locales en Tulum, Felipe Carrillo Puerto y Puerto Morelos, promoviendo la cultura y productos locales.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Certificaciones, Colaboradores y Seguros -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="bg-selva-900 text-white p-8 rounded-3xl">
+                        <h3 class="font-heading font-bold text-xl mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-award text-cta-500"></i> Normatividad, Certificaciones y Distintivos
+                        </h3>
+                        <ul class="space-y-3 text-sm text-arena-100">
+                            <li><strong>NOM-09-TUR-2002:</strong> Establece los elementos a que deben sujetarse los guías especializados en actividades específicas (buceo, descenso en ríos, excursionismo).</li>
+                            <li><strong>NOM-011-TUR-2001:</strong> Requisitos de seguridad, información y operación que deben cumplir los prestadores de servicios turísticos de Turismo de Aventura.</li>
+                            <li><strong>Distintivo Blue Flag & Reserva Mundial de Surf:</strong> Alineación operativa con playas certificadas en limpieza, gestión ambiental y protección de rompientes costeras (inspirado en Save The Waves Coalition).</li>
+                            <li><strong>Sistema Integral de Gestión de la Normalización Turística (SECTUR):</strong> Registro Nacional de Turismo (RNT) vigente.</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white border border-arena-200 p-8 rounded-3xl">
+                        <h3 class="font-heading font-bold text-xl text-selva-900 mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-shield-heart text-caribe-500"></i> Pólizas de Seguro y Colaboradores Regionales
+                        </h3>
+                        <p class="text-sm text-slate-600 mb-4">
+                            Cada participante cuenta con cobertura automática desde el abordaje hasta el retorno al punto de encuentro:
+                        </p>
+                        <div class="space-y-3 text-sm">
+                            <div class="p-3 bg-arena-50 rounded-xl border border-arena-200">
+                                <strong class="text-selva-900">Seguro de Responsabilidad Civil y Viajero:</strong> Cobertura amplia contra accidentes personales, rescate acuático y atención médica hiperbárica (cámara hiperbárica en Cozumel y Playa del Carmen).
+                            </div>
+                            <div class="p-3 bg-arena-50 rounded-xl border border-arena-200">
+                                <strong class="text-selva-900">Aliados Estratégicos:</strong> Cooperativa Comunitaria Ek Balam/Sian Ka'an, Cámara Hiperbárica del Caribe, Federación Mexicana de Surfing (FEMEXSURF) y Comisión Nacional de Áreas Naturales Protegidas (CONANP).
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SECCIÓN 4: DESTINOS Y EXPERIENCIAS (QUINTANA ROO - 5 DISCIPLINAS)
+        ====================================================================== -->
+        <section id="sec-destinos" class="page-section hidden fade-in py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <!-- 1. Descripción General del Destino: Quintana Roo (~250 palabras) -->
+                <div class="bg-white rounded-3xl p-8 sm:p-10 border border-arena-200 shadow-sm mb-12">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-7">
+                            <span class="text-cta-600 font-bold text-xs uppercase tracking-widest">Destino Seleccionado • Litoral Caribeño</span>
+                            <h2 class="font-heading font-black text-3xl sm:text-4xl text-selva-900 mt-1 mb-4">Quintana Roo: Donde la Selva Maya Abraza al Mar Caribe</h2>
+                            <p class="text-slate-700 text-sm sm:text-base leading-relaxed mb-4">
+                                Ubicado en el extremo oriental de la Península de Yucatán, <strong>Quintana Roo</strong> posee más de 900 kilómetros de litoral bañados por las aguas cristalinas y cálidas del Mar Caribe. Su geografía única es resultado de una plataforma calcárea de origen marino que, a lo largo de millones de años, dio forma a la red de ríos subterráneos y cenotes más extensa del planeta, rodeada de selva mediana subperennifolia, humedales de manglar y lagunas costeras como Nichupté y Bacalar.
+                            </p>
+                            <p class="text-slate-700 text-sm sm:text-base leading-relaxed mb-4">
+                                Frente a sus costas se extiende el <strong>Sistema Arrecifal Mesoamericano</strong>, la segunda barrera coralina más grande del mundo, que alberga entre 45 y 56 especies de corales duros, tortugas marinas, rayas águila y una biodiversidad extraordinaria. Esta conjunción paisajística —con vientos alisios constantes, aguas protegidas en lagunas interiores y corrientes marinas dinámicas— convierte a Quintana Roo en el escenario natural idóneo para ejecutar de forma segura y sustentable las cinco disciplinas emblemáticas del turismo de aventura acuático y aéreo.
+                            </p>
+                            <p class="text-xs text-slate-500 italic">
+                                Recursos visuales: Fotografía documental de arrecifes y cenotes de Quintana Roo (Banco visual institucional Kaanbal Aventura / CONABIO).
+                            </p>
+                        </div>
+                        <div class="lg:col-span-5">
+                            <div class="rounded-2xl overflow-hidden shadow-md border border-arena-200">
+                                <img src="https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&w=900&q=80" 
+                                     onerror="this.src='https://placehold.co/900x600/0D9488/FFFFFF?text=Cenotes+y+Arrecifes+Quintana+Roo'"
+                                     alt="Paisaje costero y cenote de Quintana Roo" class="w-full h-72 object-cover">
+                                <div class="bg-selva-900 text-white p-4 text-xs flex justify-between items-center">
+                                    <span><i class="fa-solid fa-location-dot text-cta-500 mr-1"></i> Corredor Cancún – Riviera Maya – Sian Ka'an</span>
+                                    <span class="text-caribe-400 font-bold">21°N 86°W</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Catálogo Interactivo de las 5 Experiencias -->
+                <div class="mb-6">
+                    <h3 class="font-heading font-extrabold text-2xl text-selva-900 mb-2">Selecciona una Disciplina para Ver la Ficha Técnica Completa:</h3>
+                    <p class="text-sm text-slate-600 mb-6">Cada ficha incluye descripción detallada, perfil físico del aventurero, itinerario de 1 día (máx. 8 hrs), equipo obligatorio vs. recomendado y guía certificado NOM-09-TUR-2002.</p>
+                    
+                    <!-- Botones Selector de las 5 Prácticas -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3" id="activity-tabs">
+                        <button onclick="selectActivity('buceo')" id="btn-act-buceo" class="act-tab-btn bg-selva-900 text-white p-4 rounded-2xl font-heading font-bold text-sm flex flex-col items-center justify-center gap-2 shadow-md transition">
+                            <i class="fa-solid fa-mask-snorkel text-2xl text-caribe-400"></i>
+                            <span>1. Buceo</span>
+                        </button>
+                        <button onclick="selectActivity('kayak')" id="btn-act-kayak" class="act-tab-btn bg-white text-selva-900 border border-arena-200 hover:border-selva-700 p-4 rounded-2xl font-heading font-bold text-sm flex flex-col items-center justify-center gap-2 transition">
+                            <i class="fa-solid fa-person-swimming text-2xl text-caribe-500"></i>
+                            <span>2. Canotaje y Kayak</span>
+                        </button>
+                        <button onclick="selectActivity('surf')" id="btn-act-surf" class="act-tab-btn bg-white text-selva-900 border border-arena-200 hover:border-selva-700 p-4 rounded-2xl font-heading font-bold text-sm flex flex-col items-center justify-center gap-2 transition">
+                            <i class="fa-solid fa-water text-2xl text-caribe-500"></i>
+                            <span>3. Surf</span>
+                        </button>
+                        <button onclick="selectActivity('esqui')" id="btn-act-esqui" class="act-tab-btn bg-white text-selva-900 border border-arena-200 hover:border-selva-700 p-4 rounded-2xl font-heading font-bold text-sm flex flex-col items-center justify-center gap-2 transition">
+                            <i class="fa-solid fa-sailboat text-2xl text-caribe-500"></i>
+                            <span>4. Esquí Acuático</span>
+                        </button>
+                        <button onclick="selectActivity('parapente')" id="btn-act-parapente" class="act-tab-btn bg-white text-selva-900 border border-arena-200 hover:border-selva-700 p-4 rounded-2xl font-heading font-bold text-sm flex flex-col items-center justify-center gap-2 transition col-span-2 sm:col-span-1">
+                            <i class="fa-solid fa-parachute-box text-2xl text-caribe-500"></i>
+                            <span>5. Parapente Costero</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Contenedor Dinámico de la Ficha de Experiencia Seleccionada -->
+                <div id="activity-detail-container" class="bg-white rounded-3xl border border-arena-200 shadow-xl overflow-hidden">
+                    <!-- Se renderiza vía JavaScript -->
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SECCIÓN 5: BLOG Y CONSEJOS DE VIAJE (GUÍAS TÉCNICAS Y CALENDARIO)
+        ====================================================================== -->
+        <section id="sec-blog" class="page-section hidden fade-in py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mb-12">
+                    <span class="text-cta-600 font-bold text-xs uppercase tracking-widest">Manual del Aventurero Responsable</span>
+                    <h2 class="font-heading font-black text-3xl sm:text-4xl text-selva-900 mt-1">Recomendaciones Técnicas, Normativas y Temporadas</h2>
+                    <p class="text-slate-600 mt-3 text-sm sm:text-base">
+                        Prepárate con rigor técnico antes de tu expedición. Conoce el equipo exigido por las Normas Oficiales Mexicanas (NOM), curiosidades de cada disciplina y las ventanas climáticas óptimas en Quintana Roo.
+                    </p>
+                </div>
+
+                <!-- Gráfico / Calendario Anual Interactivo de Temporadas Climáticas -->
+                <div class="bg-white rounded-3xl p-6 sm:p-10 border border-arena-200 shadow-sm mb-14">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+                        <div>
+                            <h3 class="font-heading font-extrabold text-2xl text-selva-900">Calendario Anual de Temporadas en Quintana Roo</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1">Basado en vientos alisios, temperatura del agua (26°C-29°C) y temporada de huracanes del Atlántico.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-3 text-xs font-semibold">
+                            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-500"></span> Óptima</span>
+                            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-400"></span> Moderada / Viento</span>
+                            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-rose-400"></span> Precaución (Lluvias/Nortes)</span>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse min-w-[700px]">
+                            <thead>
+                                <tr class="bg-selva-900 text-white text-xs uppercase">
+                                    <th class="p-3 rounded-tl-xl">Disciplina</th>
+                                    <th class="p-3 text-center">Ene</th>
+                                    <th class="p-3 text-center">Feb</th>
+                                    <th class="p-3 text-center">Mar</th>
+                                    <th class="p-3 text-center">Abr</th>
+                                    <th class="p-3 text-center">May</th>
+                                    <th class="p-3 text-center">Jun</th>
+                                    <th class="p-3 text-center">Jul</th>
+                                    <th class="p-3 text-center">Ago</th>
+                                    <th class="p-3 text-center">Sep</th>
+                                    <th class="p-3 text-center">Oct</th>
+                                    <th class="p-3 text-center">Nov</th>
+                                    <th class="p-3 text-center rounded-tr-xl">Dic</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-xs font-medium divide-y divide-arena-200">
+                                <tr>
+                                    <td class="p-3 font-bold text-selva-900"><i class="fa-solid fa-mask-snorkel text-caribe-500 mr-2"></i>Buceo (Arrecife y Cenote)</td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-amber-400" title="Nortes ocasionales en mar; cenotes 100% operables"></span></td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-emerald-500" title="Óptima visibilidad"></span></td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-emerald-500"></span></td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-emerald-500"></span></td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-emerald-500"></span></td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-emerald-500"></span></td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-emerald-500"></span></td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-amber-400"></span></td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-rose-400" title="Temporada ciclónica; solo cenotes cerrados"></span></td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-rose-400"></span></td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-emerald-500"></span></td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-emerald-500"></span></td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-bold text-selva-900"><i class="fa-solid fa-person-swimming text-caribe-500 mr-2"></i>Canotaje y Kayaquismo</td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-emerald-500"></span></td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-emerald-500"></span></td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-emerald-500"></span></td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-emerald-500"></span></td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-emerald-500"></span></td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-amber-400"></span></td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-amber-400"></span></td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-amber-400"></span></td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-rose-400"></span></td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-amber-400"></span></td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-emerald-500"></span></td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-emerald-500"></span></td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-bold text-selva-900"><i class="fa-solid fa-water text-caribe-500 mr-2"></i>Surf (Swell Caribeño)</td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-emerald-500" title="Mejor oleaje por frentes fríos"></span></td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-emerald-500"></span></td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-emerald-500"></span></td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-amber-400"></span></td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-rose-400" title="Mar plato / pocas olas"></span></td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-amber-400"></span></td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-amber-400"></span></td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-emerald-500"></span></td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-amber-400"></span></td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-emerald-500"></span></td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-emerald-500"></span></td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-emerald-500"></span></td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-bold text-selva-900"><i class="fa-solid fa-sailboat text-caribe-500 mr-2"></i>Esquí Acuático (Laguna)</td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-amber-400"></span></td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-emerald-500"></span></td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-emerald-500"></span></td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-emerald-500"></span></td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-emerald-500"></span></td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-emerald-500"></span></td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-emerald-500"></span></td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-emerald-500"></span></td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-rose-400"></span></td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-amber-400"></span></td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-emerald-500"></span></td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-emerald-500"></span></td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-bold text-selva-900"><i class="fa-solid fa-parachute-box text-caribe-500 mr-2"></i>Parapente Costero</td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-amber-400"></span></td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-emerald-500"></span></td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-emerald-500"></span></td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-emerald-500"></span></td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-emerald-500"></span></td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-amber-400"></span></td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-emerald-500"></span></td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-amber-400"></span></td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-rose-400"></span></td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-rose-400"></span></td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-emerald-500"></span></td>
+                                    <td class="p-2 text-center"><span class="inline-block w-6 h-6 rounded-lg bg-emerald-500"></span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 5 Subsecciones Educativas (Acordeón Interactivo) -->
+                <div class="space-y-6">
+                    <!-- 1.1 Buceo -->
+                    <article class="bg-white rounded-3xl p-6 sm:p-8 border border-arena-200 shadow-sm">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="w-10 h-10 rounded-xl bg-selva-900 text-caribe-400 flex items-center justify-center font-bold">1.1</span>
+                            <h3 class="font-heading font-extrabold text-xl sm:text-2xl text-selva-900">Buceo: El Mundo Subacuático y Cenotes Sagrados</h3>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-slate-700 leading-relaxed">
+                            <div>
+                                <h4 class="font-bold text-selva-800 mb-2">Recomendaciones Médicas y Técnicas</h4>
+                                <p class="mb-3">
+                                    Antes de sumergirse, todo buzo debe completar el cuestionario médico RSTC/DAN. Está estrictamente prohibido volar en avión o realizar actividades en altitud dentro de las <strong>18 a 24 horas posteriores</strong> a una inmersión para prevenir la enfermedad por descompresión. En cenotes (buceo en caverna), se mantiene siempre la zona de luz natural (máx. 60 metros de penetración lineal) y flotabilidad neutra para no levantar sedimentos.
+                                </p>
+                            </div>
+                            <div class="bg-arena-50 p-5 rounded-2xl border border-arena-200">
+                                <h4 class="font-bold text-selva-900 mb-2"><i class="fa-solid fa-clipboard-check text-cta-600 mr-1"></i> Equipo según NOM-09-TUR-2002</h4>
+                                <ul class="space-y-1.5 text-xs">
+                                    <li>• Chaleco compensador de flotabilidad (BCD) con inflador de baja presión.</li>
+                                    <li>• Regulador principal, fuente alterna de aire (octopus) y manómetro sumergible.</li>
+                                    <li>• Computadora de buceo o profundímetro + reloj, visor, aletas y traje de neopreno (3mm - 5mm para cenotes a 24°C).</li>
+                                    <li>• En caverna: Línea guía continua, carrete de seguridad y dos fuentes de iluminación independientes por buzo.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 1.2 Canotaje y Kayaquismo -->
+                    <article class="bg-white rounded-3xl p-6 sm:p-8 border border-arena-200 shadow-sm">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="w-10 h-10 rounded-xl bg-selva-900 text-caribe-400 flex items-center justify-center font-bold">1.2</span>
+                            <h3 class="font-heading font-extrabold text-xl sm:text-2xl text-selva-900">Canotaje y Kayaquismo: Aguas Continentales y Abiertas</h3>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-slate-700 leading-relaxed">
+                            <div>
+                                <h4 class="font-bold text-selva-800 mb-2">Curiosidades y Modalidades Ofertadas</h4>
+                                <p class="mb-3">
+                                    El kayak nació hace más de 4,000 años con los pueblos Inuit del Ártico utilizando pieles de foca y madera flotante; su nombre significa "bote de cazador". En Quintana Roo ofertamos dos modalidades: <strong>aguas continentales tranquilas</strong> (canales de manglar en la Reserva de la Biosfera Sian Ka'an y Laguna Nichupté, ideales para avistamiento de aves y manatíes) y <strong>travesía costera en aguas abiertas</strong> sobre arrecifes someros.
+                                </p>
+                            </div>
+                            <div class="bg-arena-50 p-5 rounded-2xl border border-arena-200">
+                                <h4 class="font-bold text-selva-900 mb-2"><i class="fa-solid fa-clipboard-check text-cta-600 mr-1"></i> Equipo Requerido (NOM-09-TUR-2002)</h4>
+                                <ul class="space-y-1.5 text-xs">
+                                    <li>• Kayak tipo <em>sit-on-top</em> autovaciable o de travesía con compartimentos estancos.</li>
+                                    <li>• Chaleco de ayuda a la flotabilidad (PFD Tipo III) certificado y ajustado en todo momento.</li>
+                                    <li>• Remo de doble pala asimétrica, silbato de emergencia marino y cabo de remolque flotante.</li>
+                                    <li>• Bolsa seca (dry-bag) de 10L, calzado acuático cerrado y protección solar física (camisa manga larga UV).</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 1.3 Surf -->
+                    <article class="bg-white rounded-3xl p-6 sm:p-8 border border-arena-200 shadow-sm">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="w-10 h-10 rounded-xl bg-selva-900 text-caribe-400 flex items-center justify-center font-bold">1.3</span>
+                            <h3 class="font-heading font-extrabold text-xl sm:text-2xl text-selva-900">Surf: Lectura del Océano y Tipos de Tablas</h3>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-slate-700 leading-relaxed">
+                            <div>
+                                <h4 class="font-bold text-selva-800 mb-2">Curiosidades y Complejidad por Tabla</h4>
+                                <p class="mb-3">
+                                    El surf fue declarado deporte olímpico en Tokio 2020, pero sus raíces polinesias (<em>he'e nalu</em>) datan de hace siglos. En el Caribe mexicano, el oleaje es generado principalmente por vientos alisios y frentes fríos invernales ("Nortes"). Según el nivel del viajero: <strong>Softboard / Longboard (8' a 9')</strong> ofrece máxima flotabilidad para principiantes (complejidad baja); <strong>Funboard / Evolutive (7' a 8')</strong> para intermedios; y <strong>Shortboard (5'8" a 6'4")</strong> de alta maniobrabilidad solo para expertos (complejidad alta).
+                                </p>
+                            </div>
+                            <div class="bg-arena-50 p-5 rounded-2xl border border-arena-200">
+                                <h4 class="font-bold text-selva-900 mb-2"><i class="fa-solid fa-clipboard-check text-cta-600 mr-1"></i> Equipo y Normatividad (FEMEXSURF / NOM)</h4>
+                                <ul class="space-y-1.5 text-xs">
+                                    <li>• Tabla acorde a peso/estatura con quillas de bordes redondeados (suaves para iniciación).</li>
+                                    <li>• Invento o <em>leash</em> de uretano de resistencia certificada sujeto al tobillo trasero.</li>
+                                    <li>• Cera parafina ecológica para aguas cálidas (>24°C) y licra de protección contra rozaduras y radiación UV.</li>
+                                    <li>• Botiquín costero con vinagre/solución para contacto con medusas y protocolo de prioridad en el pico (lineup).</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 1.4 Esquí Acuático -->
+                    <article class="bg-white rounded-3xl p-6 sm:p-8 border border-arena-200 shadow-sm">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="w-10 h-10 rounded-xl bg-selva-900 text-caribe-400 flex items-center justify-center font-bold">1.4</span>
+                            <h3 class="font-heading font-extrabold text-xl sm:text-2xl text-selva-900">Esquí Acuático: Velocidad y Equilibrio en Laguna</h3>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-slate-700 leading-relaxed">
+                            <div>
+                                <h4 class="font-bold text-selva-800 mb-2">Introducción y Modalidades</h4>
+                                <p class="mb-3">
+                                    Inventado en 1922 por Ralph Samuelson en Minnesota utilizando dos tablas de pino y una cuerda de tender ropa, el esquí acuático combina fuerza isométrica y control postural. Practicamos en zonas autorizadas de la Laguna Nichupté (aguas planas protegidas del oleaje) bajo las modalidades de <strong>Combo (dos esquíes)</strong> para aprendizaje e inicio, <strong>Slalom (monoesquí)</strong> para niveles avanzados y <strong>Wakeboard</strong>.
+                                </p>
+                            </div>
+                            <div class="bg-arena-50 p-5 rounded-2xl border border-arena-200">
+                                <h4 class="font-bold text-selva-900 mb-2"><i class="fa-solid fa-clipboard-check text-cta-600 mr-1"></i> Equipo Básico y Seguridad (NOM-011-TUR)</h4>
+                                <ul class="space-y-1.5 text-xs">
+                                    <li>• Chaleco salvavidas de alto impacto con 3 o 4 hebillas de cierre rápido (homologado USCG Tipo III).</li>
+                                    <li>• Esquíes con fijaciones de goma ajustables de liberación segura en caso de caída.</li>
+                                    <li>• Cuerda de remolque de polipropileno trenzado (23 metros estándar) con palonier antideslizante.</li>
+                                    <li>• Embarcación con espejo retrovisor panorámico, observador dedicado (spotter) y bandera naranja de señalización.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 1.5 Parapente -->
+                    <article class="bg-white rounded-3xl p-6 sm:p-8 border border-arena-200 shadow-sm">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="w-10 h-10 rounded-xl bg-selva-900 text-caribe-400 flex items-center justify-center font-bold">1.5</span>
+                            <h3 class="font-heading font-extrabold text-xl sm:text-2xl text-selva-900">Parapente Costero y Vuelo Panorámico</h3>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-slate-700 leading-relaxed">
+                            <div>
+                                <h4 class="font-bold text-selva-800 mb-2">Curiosidades y Dinámica de Vuelo</h4>
+                                <p class="mb-3">
+                                    El parapente es la aeronave más ligera y portátil del mundo, nacida a finales de los años 70 cuando alpinistas franceses adaptaron paracaídas cuadrados para descender volando desde las cumbres. En las costas de Quintana Roo operamos mediante <strong>vuelo biplaza con torno de remolque costero / parasailing técnico</strong> aprovechando la brisa laminar del Caribe, alcanzando hasta 150 metros de altura con vistas de 360° sobre la barrera coralina.
+                                </p>
+                            </div>
+                            <div class="bg-arena-50 p-5 rounded-2xl border border-arena-200">
+                                <h4 class="font-bold text-selva-900 mb-2"><i class="fa-solid fa-clipboard-check text-cta-600 mr-1"></i> Equipos y Recomendaciones de Seguridad</h4>
+                                <ul class="space-y-1.5 text-xs">
+                                    <li>• Vela certificada EN-A / EN-B con revisión periódica de porosidad y resistencia de suspentes.</li>
+                                    <li>• Arnés biplaza con protector dorsal (airbag/espuma) y paracaídas balístico de emergencia.</li>
+                                    <li>• Casco homologado para vuelo libre (norma EN 966), radio VHF de comunicación tierra-aire y anemómetro.</li>
+                                    <li>• Límite operativo estricto: No se despega con vientos superiores a 22 km/h ni presencia de nubes cumulonimbus.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SECCIÓN 6: CONTACTO Y RESERVACIONES
+        ====================================================================== -->
+        <section id="sec-contacto" class="page-section hidden fade-in py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                    <!-- Información de Ubicación y Horarios -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div>
+                            <span class="text-cta-600 font-bold text-xs uppercase tracking-widest">Atención Personalizada</span>
+                            <h2 class="font-heading font-black text-3xl text-selva-900 mt-1">Planifica tu Expedición en Quintana Roo</h2>
+                            <p class="text-sm text-slate-600 mt-3">
+                                Nuestro equipo de coordinación y operaciones te asesora para elegir la disciplina ideal según tu condición física y fechas de viaje.
+                            </p>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-2xl border border-arena-200 space-y-4 shadow-sm">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-caribe-100 text-selva-800 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-sm text-selva-900">Base Operativa Principal</h4>
+                                    <p class="text-xs text-slate-600 mt-1">Av. Javier Rojo Gómez, Sm. 2, Puerto Morelos, Quintana Roo, C.P. 77580, México (Corredor Riviera Maya).</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-amber-100 text-cta-600 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-clock"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-sm text-selva-900">Horarios de Atención y Salidas</h4>
+                                    <p class="text-xs text-slate-600 mt-1">Oficina y Reservas: Lunes a Domingo de 07:00 a 20:00 hrs (Hora del Sureste / EST).<br>Salidas de campo: 07:30 hrs.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-phone-volume"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-sm text-selva-900">Canales Directos</h4>
+                                    <p class="text-xs text-slate-600 mt-1">Tel / WhatsApp Expediciones: +52 (998) 412-8900<br>Correo: expediciones@kaanbalaventura.mx</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mapa Esquemático de Cobertura en Quintana Roo -->
+                        <div class="bg-selva-900 text-white p-6 rounded-2xl">
+                            <h4 class="font-heading font-bold text-sm mb-3 text-caribe-400">Puntos de Operación en Quintana Roo</h4>
+                            <ul class="text-xs space-y-2 text-arena-100">
+                                <li><i class="fa-solid fa-circle-dot text-cta-500 mr-2"></i><strong>Cancún (Laguna Nichupté & Playa Delfines):</strong> Esquí Acuático, Surf y Parapente.</li>
+                                <li><i class="fa-solid fa-circle-dot text-cta-500 mr-2"></i><strong>Puerto Morelos & Ruta de los Cenotes:</strong> Buceo de Arrecife y Caverna.</li>
+                                <li><i class="fa-solid fa-circle-dot text-cta-500 mr-2"></i><strong>Reserva de la Biosfera Sian Ka'an (Tulum):</strong> Canotaje y Kayaquismo.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Formulario de Contacto / Pre-Reserva -->
+                    <div class="lg:col-span-7">
+                        <div class="bg-white p-8 sm:p-10 rounded-3xl border border-arena-200 shadow-lg">
+                            <h3 class="font-heading font-extrabold text-2xl text-selva-900 mb-2">Solicita Información o Reserva tu Aventura</h3>
+                            <p class="text-xs text-slate-500 mb-6">Completa tus datos y nuestro departamento de Operaciones te enviará la ficha médica y confirmación de disponibilidad.</p>
+                            
+                            <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold text-selva-900 uppercase mb-1">Nombre Completo *</label>
+                                        <input type="text" required placeholder="Ej. Ana Sofía Morales" class="w-full px-4 py-3 rounded-xl bg-arena-50 border border-arena-200 text-sm focus:outline-none focus:border-caribe-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-selva-900 uppercase mb-1">Correo Electrónico *</label>
+                                        <input type="email" required placeholder="viajero@ejemplo.com" class="w-full px-4 py-3 rounded-xl bg-arena-50 border border-arena-200 text-sm focus:outline-none focus:border-caribe-500">
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold text-selva-900 uppercase mb-1">Disciplina de Interés *</label>
+                                        <select id="form-discipline" class="w-full px-4 py-3 rounded-xl bg-arena-50 border border-arena-200 text-sm focus:outline-none focus:border-caribe-500">
+                                            <option value="Buceo en Cenotes y Arrecife">1. Buceo en Cenotes y Arrecife</option>
+                                            <option value="Canotaje y Kayaquismo en Sian Ka'an">2. Canotaje y Kayaquismo en Sian Ka'an</option>
+                                            <option value="Surf en el Caribe Mexicano">3. Surf en el Caribe Mexicano</option>
+                                            <option value="Esquí Acuático en Laguna Nichupté">4. Esquí Acuático en Laguna Nichupté</option>
+                                            <option value="Parapente Costero en Riviera Maya">5. Parapente Costero en Riviera Maya</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-selva-900 uppercase mb-1">Nivel de Experiencia</label>
+                                        <select class="w-full px-4 py-3 rounded-xl bg-arena-50 border border-arena-200 text-sm focus:outline-none focus:border-caribe-500">
+                                            <option>Principiante (Primera vez)</option>
+                                            <option>Intermedio (Práctica ocasional)</option>
+                                            <option>Avanzado / Certificado</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-selva-900 uppercase mb-1">Comentarios o Condiciones Médicas Relevantes</label>
+                                    <textarea rows="4" placeholder="Cuéntanos fechas tentativas, número de aventureros o dudas técnicas..." class="w-full px-4 py-3 rounded-xl bg-arena-50 border border-arena-200 text-sm focus:outline-none focus:border-caribe-500"></textarea>
+                                </div>
+
+                                <button type="submit" class="w-full bg-cta-500 hover:bg-cta-600 text-white font-heading font-bold py-4 rounded-xl shadow-md transition flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-paper-plane"></i> Enviar Solicitud de Expedición
+                                </button>
+                            </form>
+
+                            <!-- Mensaje de confirmación personalizado (sin alert) -->
+                            <div id="form-feedback" class="hidden mt-6 p-4 rounded-2xl bg-emerald-50 border border-emerald-300 text-emerald-900 text-sm flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-emerald-600 text-xl mt-0.5"></i>
+                                <div>
+                                    <strong class="block font-heading">¡Solicitud recibida con éxito!</strong>
+                                    <span>Preciosa Shadday González (Operaciones) y nuestro guía certificado se pondrán en contacto contigo a la brevedad con tu protocolo de seguridad.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER INSTITUCIONAL ==================== -->
+    <footer class="bg-selva-900 text-arena-100 border-t border-selva-700 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-selva-800">
+                <div>
+                    <div class="flex items-center space-x-2 mb-3">
+                        <i class="fa-solid fa-compass text-caribe-400 text-xl"></i>
+                        <span class="font-heading font-black text-lg text-white">KAANBAL AVENTURA</span>
+                    </div>
+                    <p class="text-xs text-arena-200 leading-relaxed">
+                        Agencia especializada en Turismo de Aventura Sustentable en Quintana Roo, México. Operamos bajo estricto apego a la NOM-09-TUR-2002, NOM-011-TUR-2001 y los Objetivos de Desarrollo Sostenible de la Agenda 2030.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-heading font-bold text-sm text-white uppercase tracking-wider mb-3">Navegación Rápida</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><button onclick="navigateTo('inicio')" class="hover:text-cta-500 transition">Inicio</button></li>
+                        <li><button onclick="navigateTo('nosotros')" class="hover:text-cta-500 transition">¿Quiénes Somos? & Equipo</button></li>
+                        <li><button onclick="navigateTo('sustentable')" class="hover:text-cta-500 transition">Turismo Sustentable (ODS)</button></li>
+                        <li><button onclick="navigateTo('destinos')" class="hover:text-cta-500 transition">Catálogo 5 Disciplinas</button></li>
+                        <li><button onclick="navigateTo('blog')" class="hover:text-cta-500 transition">Blog Técnico y Temporadas</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-heading font-bold text-sm text-white uppercase tracking-wider mb-3">Equipo Integrador • Quintana Roo</h4>
+                    <ul class="text-xs space-y-1 text-arena-200">
+                        <li>• Ingrid Xitlaly De La Vega Contreras</li>
+                        <li>• Preciosa Shadday González Linares</li>
+                        <li>• Gabriela Alexandra Olvera Flores</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-arena-200 gap-4">
+                <p>© 2026 Kaanbal Aventura Quintana Roo. Proyecto Integrador Turismo de Aventura I.</p>
+                <p class="text-caribe-400 font-semibold">Turismo Responsable • Conservación Arrecifal</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== LÓGICA JAVASCRIPT INTERACTIVA ==================== -->
+    <script>
+        // Base de datos completa de las 5 disciplinas requeridas en Quintana Roo
+        const activitiesData = {
+            buceo: {
+                id: 'buceo',
+                title: 'Buceo en Cenotes Sagrados y Arrecife Mesoamericano',
+                subtitle: 'Puerto Morelos & Ruta de los Cenotes, Quintana Roo',
+                difficulty: 'Intermedio / Certificado Open Water',
+                duration: '7.5 Horas (Itinerario de 1 día)',
+                image: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1000&q=80',
+                fallback: 'https://placehold.co/1000x600/0B2B26/2DD4BF?text=Buceo+Cenotes+y+Arrecifes',
+                description: `Esta expedición dual combina dos de los escenarios subacuáticos más extraordinarios del planeta en un solo día. Por la mañana realizamos una inmersión en el Parque Nacional Arrecife de Puerto Morelos, parte integrante del Sistema Arrecifal Mesoamericano, donde la visibilidad supera los 30 metros y es posible observar formaciones de coral cerebro, abanicos de mar, tortugas carey y bancos de peces cirujano. Por la tarde nos internamos en la selva maya para sumergirnos en un cenote de tipo semiabierto y caverna iluminada (como Cenote Chac Mool o Tajma Ha), experimentando el fenómeno óptico de la haloclina —donde el agua dulce se encuentra con el agua salada— y admirando estalactitas milenarias esculpidas durante la última glaciación. Toda la operación sigue rigurosamente los protocolos de flotabilidad neutra para garantizar cero contacto con el sustrato coralino o las espeleotemas.`,
+                profile: 'Certificación mínima Open Water Diver (PADI, SSI o CMAS) con al menos 1 inmersión registrada en los últimos 12 meses. Condición física cardiovascular saludable, capacidad de nadar 200 metros continuos sin apoyo y excelente control de flotabilidad y compensación de oídos.',
+                saveTheWaves: {
+                    desc: 'Inspirados en las Reservas Mundiales de Surf y protección de ecosistemas costeros de Save The Waves Coalition, protegemos la interfaz arrecife-playa que disipa hasta el 97% de la energía del oleaje.',
+                    ecosistema: 'Atributos: Bosque de mangle rojo costero, praderas de pastos marinos (Thalassia testudinum) y barrera coralina somera con 45+ especies de corales duros.',
+                    temporada: 'Temporada recomendada: Noviembre a Agosto (aguas cálidas 26-29°C y visibilidad óptima). En septiembre-octubre operamos exclusivamente en cenotes protegidos.'
+                },
+                itinerary: [
+                    { time: '07:30', event: 'Recepción en base Puerto Morelos, revisión de bitácoras de buceo y ajuste de equipo.' },
+                    { time: '08:30', event: 'Zarpe hacia el Parque Nacional Arrecife de Puerto Morelos e inmersión guiada (45 min, máx. 18 m).' },
+                    { time: '10:30', event: 'Intervalo de superficie en tierra con hidratación y fruta orgánica local.' },
+                    { time: '11:30', event: 'Traslado terrestre hacia la Ruta de los Cenotes y briefing de seguridad en caverna.' },
+                    { time: '12:30', event: 'Segunda inmersión en cenote de aguas cristalinas (45 min, máx. 14 m) observando la haloclina.' },
+                    { time: '14:00', event: 'Almuerzo tradicional maya en comunidad ejidal y cierre de bitácoras a las 15:00 hrs.' }
+                ],
+                mandatoryGear: ['Certificación de buceo vigente', 'Visor, aletas y snorkel', 'Chaleco BCD, regulador y computadora de buceo', 'Traje de neopreno 3mm o 5mm', 'Linterna primaria y de respaldo (en cenote)'],
+                recommendedGear: ['Cámara subacuática con flotador (sin flash sobre fauna)', 'Toalla de microfibra de secado rápido', 'Cambio de ropa seca'],
+                included: ['2 tanques de aire comprimido (12L) y lastre', 'Guía certificado en buceo y caverna', 'Entradas a Parque Nacional y Cenote', 'Almuerzo regional, agua purificada y seguro DAN/RC'],
+                notIncluded: ['Alquiler de computadora de buceo ($250 MXN)', 'Propinas voluntarias', 'Transporte desde hoteles fuera de Puerto Morelos'],
+                guide: {
+                    name: 'Cap. Rodrigo Méndez Villalobos',
+                    reg: 'Acreditación SECTUR / NOM-09-TUR-2002 • Especialidad Buceo',
+                    bio: 'Instructor Full Cave y Master Scuba Diver Trainer con 11 años de experiencia en los sistemas subterráneos de Quintana Roo. Certificado en Primeros Auxilios de Buceo y Administración de Oxígeno (DAN), garante de protocolos de bajo impacto coralino.'
+                }
+            },
+            kayak: {
+                id: 'kayak',
+                title: 'Canotaje y Kayaquismo en Manglares de Sian Ka’an',
+                subtitle: 'Reserva de la Biosfera Sian Ka’an, Quintana Roo',
+                difficulty: 'Básico a Intermedio (Apto para principiantes activos)',
+                duration: '7.0 Horas (Itinerario de 1 día)',
+                image: 'https://images.unsplash.com/photo-1544551763-77ef2d0cfc6c?auto=format&fit=crop&w=1000&q=80',
+                fallback: 'https://placehold.co/1000x600/163832/2DD4BF?text=Kayak+Sian+Kaan+Quintana+Roo',
+                description: `Navega silenciosamente por los antiguos canales comerciales utilizados por la civilización maya dentro de la Reserva de la Biosfera Sian Ka’an, Patrimonio de la Humanidad por la UNESCO. Esta travesía en kayak de travesía y canotaje en aguas continentales te permite adentrarte en un laberinto natural de manglar rojo, blanco y negro, donde el único sonido es el golpe suave del remo y el canto de más de 300 especies de aves residentes y migratorias como el jabirú, la espátula rosada y el águila pescadora. Al tratarse de propulsión 100% humana, no generamos ruido ni emisiones de hidrocarburos, facilitando el avistamiento respetuoso de manatíes antillanos, cocodrilos de pantano a distancia segura y tortugas de agua dulce. Concluiremos remando hacia una laguna de aguas turquesa poco profundas donde realizaremos una flotación interpretativa siguiendo la suave corriente natural de los canales.`,
+                profile: 'No requiere experiencia previa en kayak. Se solicita capacidad física para remar de forma continua durante bloques de 45 minutos (aprox. 5 km totales en aguas tranquilas) y saber nadar con chaleco de flotación.',
+                saveTheWaves: {
+                    desc: 'Alineados con la visión de conservación de cuencas costeras de Save The Waves, protegemos los humedales de Sian Ka’an que actúan como filtro natural de agua dulce antes de llegar al arrecife.',
+                    ecosistema: 'Atributos: Humedales de manglar, petenes (islas de selva en medio del pantano), cenotes lagunares y aguas salobres de alta productividad biológica.',
+                    temporada: 'Temporada recomendada: Noviembre a Mayo (clima seco, brisa fresca y máxima actividad de aves migratorias).'
+                },
+                itinerary: [
+                    { time: '08:00', event: 'Encuentro en el centro comunitario Muyil / Sian Ka’an y asignación de kayaks.' },
+                    { time: '08:30', event: 'Clínica en tierra de técnica de paleo, postura ergonómica y seguridad (NOM-09-TUR).' },
+                    { time: '09:15', event: 'Inicio de travesía por la Laguna Chunyaxché y antiguos canales mayas de manglar.' },
+                    { time: '11:30', event: 'Parada interpretativa en mirador natural de avistamiento de aves y snack energético.' },
+                    { time: '12:30', event: 'Flotación en canal de agua cristalina y retorno en kayak al embarcadero.' },
+                    { time: '14:00', event: 'Comida tradicional preparada por cooperativa local y despedida a las 15:00 hrs.' }
+                ],
+                mandatoryGear: ['Chaleco PFD Tipo III ajustado', 'Remo de doble pala y silbato de emergencia', 'Camisa manga larga con filtro UV (sin bloqueador químico)', 'Calzado acuático cerrado (aqua-shoes)', 'Sombrero con cordón de sujeción'],
+                recommendedGear: ['Binoculares compactos resistentes al agua', 'Bolsa seca personal para teléfono', 'Lentes de sol polarizados con sujetador'],
+                included: ['Kayak individual o doble de travesía', 'Guía naturalista certificado NOM-09-TUR-2002', 'Brazalete oficial de acceso CONANP', 'Comida regional e hidratación ilimitada'],
+                notIncluded: ['Impuesto municipal de saneamiento ambiental', 'Binoculares personales', 'Souvenirs artesanales'],
+                guide: {
+                    name: 'Biol. Ximena Cocom Pech',
+                    reg: 'Acreditación SECTUR / NOM-09-TUR-2002 • Excursionismo y Canotaje',
+                    bio: 'Bióloga marina originaria de Felipe Carrillo Puerto, hablante de lengua maya y guía certificada en turismo de naturaleza. Especialista en ecología de manglares y rescate acuático en aguas interiores.'
+                }
+            },
+            surf: {
+                id: 'surf',
+                title: 'Surf Caribeño y Lectura de Rompientes Costeras',
+                subtitle: 'Playa Chac Mool & Playa Delfines, Cancún / Riviera Maya',
+                difficulty: 'Principiante a Intermedio',
+                duration: '6.0 Horas (Itinerario de 1 día)',
+                image: 'https://images.unsplash.com/photo-1502680390469-be75c86b636f?auto=format&fit=crop&w=1000&q=80',
+                fallback: 'https://placehold.co/1000x600/0D9488/FFFFFF?text=Surf+Caribe+Quintana+Roo',
+                description: `Experimenta la energía del Mar Caribe deslizando sobre sus olas turquesa de fondo arenoso y rompientes suaves, ideales tanto para quienes buscan ponerse de pie por primera vez como para surfistas que desean perfeccionar su técnica en aguas cálidas (27°C todo el año). Bajo los estándares técnicos de la Federación Mexicana de Surfing (FEMEXSURF), nuestra sesión inicia en la playa con entrenamiento funcional de equilibrio, técnica de remada eficiente, puesta en pie rápida (pop-up) y lectura de corrientes de retorno. Posteriormente ingresamos al agua en grupos reducidos (máximo 3 alumnos por instructor) para aprovechar las series de olas generadas por los vientos alisios del este. Aprenderás también la etiqueta internacional del surf (prioridad en el pico) y la importancia de conservar las dunas costeras que alimentan de arena blanca nuestras playas.`,
+                profile: 'Saber nadar con soltura en mar abierto (mínimo 100 metros estilo libre), buena movilidad articular en hombros y cadera, y resistencia aeróbica básica (capacidad de trotar 3 km continuos sin fatiga extrema).',
+                saveTheWaves: {
+                    desc: 'Inspirados directamente en las Reservas Mundiales de Surf de Save The Waves Coalition, aplicamos protocolos de conservación de la zona de rompiente (surf zone) y restauración de dunas costeras.',
+                    ecosistema: 'Atributos: Playas de arena coralina blanca, dunas costeras estabilizadas con uva de mar y lirio de playa, y bancos de arena dinámicos.',
+                    temporada: 'Temporada recomendada: Noviembre a Abril (oleaje constante por frentes fríos) y Agosto-Octubre (swells tropicales).'
+                },
+                itinerary: [
+                    { time: '07:30', event: 'Cita en punto de playa, evaluación de condiciones del mar y calentamiento articular.' },
+                    { time: '08:15', event: 'Práctica en arena: postura, pop-up, seguridad en caídas y reglas de prioridad.' },
+                    { time: '09:00', event: 'Primera sesión práctica en el agua asistida por instructores certificados.' },
+                    { time: '10:45', event: 'Descanso bajo sombra natural, hidratación con electrolitos y análisis de postura.' },
+                    { time: '11:30', event: 'Segunda sesión libre supervisada para consolidar maniobras básicas.' },
+                    { time: '13:00', event: 'Estiramiento de recuperación, limpieza de playa (5 min por el océano) y cierre 13:30 hrs.' }
+                ],
+                mandatoryGear: ['Tabla Softboard o Evolutive con quillas suaves', 'Leash (invento) certificado al tobillo', 'Licra manga larga de surf con protección UPF 50+', 'Traje de baño de ajuste firme'],
+                recommendedGear: ['Protector solar mineral en barra (zinc)', 'Poncho toalla cambiador', 'Agua y snack rico en potasio'],
+                included: ['Tabla de surf acorde a complexión física', 'Instructor certificado FEMEXSURF / NOM-09-TUR', 'Licra UV institucional y cera ecológica', 'Hidratación, fruta y seguro contra accidentes'],
+                notIncluded: ['Fotografía acuática profesional (opcional)', 'Almuerzo posterior a la sesión', 'Estacionamiento público'],
+                guide: {
+                    name: 'Lic. Diego Armando Solís Torres',
+                    reg: 'Certificación ISA / FEMEXSURF & NOM-09-TUR-2002',
+                    bio: 'Surfista profesional con 14 años recorriendo las costas del Caribe y Pacífico mexicano. Guarda-vidas certificado en rescate en rompientes (Surf Lifesaving) y promotor activo de limpieza de playas.'
+                }
+            },
+            esqui: {
+                id: 'esqui',
+                title: 'Esquí Acuático de Precisión en Laguna Nichupté',
+                subtitle: 'Sistema Lagunar Nichupté, Cancún, Quintana Roo',
+                difficulty: 'Básico a Avanzado (Modalidades Combo y Slalom)',
+                duration: '5.5 Horas (Itinerario de 1 día)',
+                image: 'https://images.unsplash.com/photo-1530870110042-98b2cb110834?auto=format&fit=crop&w=1000&q=80',
+                fallback: 'https://placehold.co/1000x600/235347/F59E0B?text=Esqui+Acuatico+Laguna+Nichupte',
+                description: `Deslízate a gran velocidad sobre las aguas planas y protegidas del Sistema Lagunar Nichupté, un cuerpo de agua de más de 3,000 hectáreas rodeado de manglares que ofrece condiciones espejo ideales para el esquí acuático. Esta disciplina combina fuerza muscular, equilibrio dinámico y adrenalina pura. Para quienes se inician, utilizamos esquíes de entrenamiento ancho con barra estabilizadora y velocidad controlada de embarcación (18-24 nudos), logrando que el 90% de nuestros viajeros logren ponerse de pie en sus primeros tres intentos. Para esquiadores experimentados, ofrecemos sesión en monoesquí (slalom) perfeccionando cortes agresivos sobre la estela. Toda la operación se realiza en polígonos autorizados de baja velocidad en zonas de aproximación para proteger la fauna lagunar.`,
+                profile: 'Saber nadar con chaleco salvavidas, fuerza funcional en piernas y zona media (core) para mantener postura flexionada contra la tracción de la lancha, y ausencia de lesiones recientes en rodillas o zona lumbar.',
+                saveTheWaves: {
+                    desc: 'Aplicamos el principio de zonificación responsable costera inspirado en Save The Waves, operando exclusivamente en canales navegables profundos lejos de zonas de crianza de peces.',
+                    ecosistema: 'Atributos: Laguna costera de agua salobre conectada al mar por dos canales (Sigfrido y Nizuc), bordeada por manglar y selva baja.',
+                    temporada: 'Temporada recomendada: Todo el año, especialmente Febrero a Agosto por sus mañanas sin viento y superficie tipo espejo.'
+                },
+                itinerary: [
+                    { time: '08:00', event: 'Registro en marina autorizada de Laguna Nichupté y ajuste de chalecos de impacto.' },
+                    { time: '08:30', event: 'Instrucción en muelle: señales manuales internacionales de comunicación con el guia.' },
+                    { time: '09:15', event: 'Primer bloque de salidas al agua (2 rondas de 15 min por participante).' },
+                    { time: '11:00', event: 'Descanso a bordo, hidratación y corrección técnica personalizada.' },
+                    { time: '11:45', event: 'Segundo bloque de práctica (transición a un solo esquí para nivel intermedio).' },
+                    { time: '13:00', event: 'Retorno a marina a baja velocidad con avistamiento de aves y cierre 13:30 hrs.' }
+                ],
+                mandatoryGear: ['Chaleco salvavidas de alto impacto (4 hebillas)', 'Esquíes acuáticos con fijaciones de liberación rápida', 'Cuerda de tracción con palonier antideslizante', 'Bandera naranja de seguridad en embarcación'],
+                recommendedGear: ['Shorts de neopreno o licra ajustada (evitar prendas holgadas)', 'Gafas deportivas flotantes', 'Toalla y bloqueador mineral'],
+                included: ['Embarcación especializada con motor ecológico de bajas emisiones', 'Piloto certificado y observador de seguridad (Spotter)', 'Equipo completo de esquí combo y slalom', 'Hidratación, snacks y seguro de viajero'],
+                notIncluded: ['Impuesto de uso de muelle ($150 MXN)', 'Video en acción con cámara deportiva', 'Alimentos completos'],
+                guide: {
+                    name: 'Cap. Héctor Manuel Bustamante',
+                    reg: 'Libreta de Mar SCT & Acreditación NOM-011-TUR-2001',
+                    bio: 'Capitán de embarcaciones menores y ex-competidor nacional de esquí acuático con 15 años de experiencia en Laguna Nichupté. Especialista en maniobras de rescate rápido y conducción ecológica en zonas de manglar.'
+                }
+            },
+            parapente: {
+                id: 'parapente',
+                title: 'Parapente Costero y Vuelo Panorámico sobre el Caribe',
+                subtitle: 'Costa Norte Riviera Maya / Puerto Morelos, Quintana Roo',
+                difficulty: 'Básico (Vuelo Biplaza Tandem sin experiencia previa)',
+                duration: '5.0 Horas (Itinerario de 1 día)',
+                image: 'https://images.unsplash.com/photo-1503220317375-aaad61436b1b?auto=format&fit=crop&w=1000&q=80',
+                fallback: 'https://placehold.co/1000x600/0B2B26/F97316?text=Parapente+Costero+Caribe',
+                description: `Contempla desde el aire la transición cromática más espectacular de México: el verde profundo de la selva maya, el blanco luminoso de las playas coralinas y las siete tonalidades de azul turquesa del Mar Caribe. Mediante la modalidad de parapente biplaza impulsado por torno hidráulico costero de precisión, despegarás suavemente acompañado por un piloto certificado sin necesidad de experiencia previa ni saltos al vacío. A una altitud controlada de hasta 150 metros sobre el nivel del mar, experimentarás la sensación pura del vuelo silencioso impulsado por la brisa marina laminar. Desde las alturas podrás identificar claramente la línea de rompiente del Sistema Arrecifal Mesoamericano, observar rayas y tortugas nadando en aguas someras y comprender la geografía costera de Quintana Roo desde una perspectiva privilegiada.`,
+                profile: 'Peso corporal entre 40 kg y 105 kg (por límites de carga alar del equipo biplaza). Capacidad para dar 5 a 10 pasos rápidos durante el despegue y aterrizaje. No apto para mujeres embarazadas o personas con vértigo severo no controlado.',
+                saveTheWaves: {
+                    desc: 'La perspectiva aérea permite documentar y monitorear el estado de salud de los arrecifes y la erosión costera, apoyando la educación ambiental estilo Save The Waves.',
+                    ecosistema: 'Atributos: Corredor aéreo costero sobre dunas, manglar de borde, laguna arrecifal y barrera de coral mesomericano.',
+                    temporada: 'Temporada recomendada: Febrero a Mayo y Noviembre-Diciembre (vientos alisios laminares de 12 a 18 km/h).'
+                },
+                itinerary: [
+                    { time: '08:30', event: 'Recepción en zona de vuelo costera y medición meteorológica en tiempo real (anemómetro).' },
+                    { time: '09:15', event: 'Briefing de seguridad aérea, colocación de arnés integral y casco homologado.' },
+                    { time: '10:00', event: 'Inicio de turnos de vuelo biplaza panorámico (15-20 min de vuelo efectivo por pasajero).' },
+                    { time: '12:00', event: 'Interpretación geográfica aérea y sesión fotográfica en tierra.' },
+                    { time: '13:00', event: 'Refrigerio ligero frente al mar, entrega de certificado de vuelo y cierre 13:30 hrs.' }
+                ],
+                mandatoryGear: ['Vela biplaza certificada EN-B con revisión técnica vigente', 'Arnés tandem con protección dorsal airbag y paracaídas de reserva', 'Casco homologado de vuelo libre (EN 966)', 'Calzado deportivo cerrado con buena sujeción al tobillo'],
+                recommendedGear: ['Ropa cómoda deportiva (pantalón ligero o short largo)', 'Lentes de sol con cinta de seguridad', 'Cortavientos ligero'],
+                included: ['Vuelo en parapente biplaza con piloto certificado', 'Equipo completo homologado y chaleco flotador de respaldo', 'Transporte local a zona de despegue', 'Snack, hidratación y seguro de actividades aéreas'],
+                notIncluded: ['Paquete de video 360° en vuelo ($400 MXN)', 'Almuerzo completo', 'Propinas'],
+                guide: {
+                    name: 'Piloto y guia Sebastián Aranda Villaseñor',
+                    reg: 'Licencia Piloto Biplaza APPI / Federación Mexicana de Aeronáutica',
+                    bio: 'Piloto profesional de parapente y paramotor con más de 2,400 horas de vuelo en costa y montaña. Especialista en meteorología marina, seguridad preventiva y protocolos de aterrizaje de precisión.'
+                }
+            }
+        };
+
+        // Datos para el carrusel de Inicio
+        const carouselSlides = [
+            {
+                id: 'buceo',
+                badge: 'Disciplina 01 • Subacuática',
+                title: 'Buceo en Cenotes y Arrecifes',
+                desc: 'Explora el Sistema Arrecifal Mesoamericano y la haloclina de los cenotes sagrados de Quintana Roo con flotabilidad neutra certificada.',
+                img: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1000&q=80',
+                meta: 'Duración: 7.5 hrs • Nivel: Certificado Open Water'
+            },
+            {
+                id: 'kayak',
+                badge: 'Disciplina 02 • Aguas Continentales',
+                title: 'Canotaje y Kayaquismo en Sian Ka’an',
+                desc: 'Rema por los canales mayas de manglar en una Reserva de la Biosfera UNESCO, avistando aves y fauna marina sin impacto ambiental.',
+                img: 'https://images.unsplash.com/photo-1544551763-77ef2d0cfc6c?auto=format&fit=crop&w=1000&q=80',
+                meta: 'Duración: 7.0 hrs • Nivel: Básico / Familiar activo'
+            },
+            {
+                id: 'surf',
+                badge: 'Disciplina 03 • Rompiente Costera',
+                title: 'Surf en el Caribe Mexicano',
+                desc: 'Domina las olas turquesa de Cancún y la Riviera Maya bajo los estándares técnicos de la FEMEXSURF y conservación de playas.',
+                img: 'https://images.unsplash.com/photo-1502680390469-be75c86b636f?auto=format&fit=crop&w=1000&q=80',
+                meta: 'Duración: 6.0 hrs • Nivel: Principiante a Intermedio'
+            },
+            {
+                id: 'esqui',
+                badge: 'Disciplina 04 • Velocidad Acuática',
+                title: 'Esquí Acuático en Laguna Nichupté',
+                desc: 'Deslízate sobre aguas espejo rodeadas de manglar en modalidades Combo y Slalom con protocolos de navegación ecológica.',
+                img: 'https://images.unsplash.com/photo-1530870110042-98b2cb110834?auto=format&fit=crop&w=1000&q=80',
+                meta: 'Duración: 5.5 hrs • Nivel: Básico a Avanzado'
+            },
+            {
+                id: 'parapente',
+                badge: 'Disciplina 05 • Aventura Aérea',
+                title: 'Parapente Costero Panorámico',
+                desc: 'Vuela en biplaza sobre la barrera coralina y contempla las siete tonalidades de azul del Caribe desde 150 metros de altura.',
+                img: 'https://images.unsplash.com/photo-1503220317375-aaad61436b1b?auto=format&fit=crop&w=1000&q=80',
+                meta: 'Duración: 5.0 hrs • Nivel: Sin experiencia previa'
+            }
+        ];
+
+        let currentSlide = 0;
+
+        // Navegación entre las 6 páginas del sitio
+        function navigateTo(sectionId) {
+            // Ocultar todas las secciones
+            document.querySelectorAll('.page-section').forEach(sec => {
+                sec.classList.add('hidden');
+            });
+            // Mostrar sección seleccionada
+            const target = document.getElementById('sec-' + sectionId);
+            if (target) {
+                target.classList.remove('hidden');
+            }
+            // Actualizar estado activo en navbar
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('tab-active');
+            });
+            const activeBtn = document.getElementById('nav-' + sectionId);
+            if (activeBtn) {
+                activeBtn.classList.add('tab-active');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Toggle menú móvil
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Renderizar Carrusel de Inicio
+        function renderCarousel() {
+            const slide = carouselSlides[currentSlide];
+            const container = document.getElementById('hero-carousel');
+            if (!container) return;
+
+            container.innerHTML = `
+                <div class="lg:col-span-7 relative h-72 sm:h-96 lg:h-auto">
+                    <img src="${slide.img}" 
+                         onerror="this.src='https://placehold.co/1000x600/0B2B26/2DD4BF?text=${encodeURIComponent(slide.title)}'"
+                         alt="${slide.title}" class="w-full h-full object-cover">
+                    <div class="absolute top-4 left-4 bg-selva-900/90 text-caribe-400 text-xs font-bold px-3 py-1.5 rounded-full">
+                        ${currentSlide + 1} / ${carouselSlides.length}
+                    </div>
+                </div>
+                <div class="lg:col-span-5 p-8 sm:p-10 flex flex-col justify-between bg-white">
+                    <div>
+                        <span class="text-cta-600 font-bold text-xs uppercase tracking-widest">${slide.badge}</span>
+                        <h3 class="font-heading font-black text-2xl sm:text-3xl text-selva-900 mt-2 mb-4">${slide.title}</h3>
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">${slide.desc}</p>
+                        <div class="p-3 rounded-xl bg-arena-50 border border-arena-200 text-xs font-semibold text-selva-800 mb-6">
+                            <i class="fa-regular fa-clock text-cta-600 mr-1.5"></i> ${slide.meta}
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-3">
+                        <button onclick="openActivityFromHome('${slide.id}')" class="bg-cta-500 hover:bg-cta-600 text-white font-heading font-bold text-xs uppercase tracking-wider px-6 py-3.5 rounded-xl shadow transition flex items-center gap-2">
+                            Ver Ficha Técnica <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % carouselSlides.length;
+            renderCarousel();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + carouselSlides.length) % carouselSlides.length;
+            renderCarousel();
+        }
+
+        function openActivityFromHome(actId) {
+            navigateTo('destinos');
+            selectActivity(actId);
+        }
+
+        // Renderizar Detalle de Actividad en Destinos y Experiencias
+        function selectActivity(actKey) {
+            const act = activitiesData[actKey];
+            if (!act) return;
+
+            // Actualizar estilos de botones
+            document.querySelectorAll('.act-tab-btn').forEach(btn => {
+                btn.classList.remove('bg-selva-900', 'text-white', 'shadow-md');
+                btn.classList.add('bg-white', 'text-selva-900', 'border', 'border-arena-200');
+            });
+            const activeTab = document.getElementById('btn-act-' + actKey);
+            if (activeTab) {
+                activeTab.classList.remove('bg-white', 'text-selva-900', 'border', 'border-arena-200');
+                activeTab.classList.add('bg-selva-900', 'text-white', 'shadow-md');
+            }
+
+            const container = document.getElementById('activity-detail-container');
+            container.innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    <div class="lg:col-span-5 relative min-h-[280px]">
+                        <img src="${act.image}" onerror="this.src='${act.fallback}'" alt="${act.title}" class="w-full h-full object-cover">
+                        <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-selva-900 via-selva-900/70 to-transparent p-6 text-white">
+                            <span class="text-xs font-bold uppercase text-caribe-400">${act.subtitle}</span>
+                            <div class="flex flex-wrap gap-2 mt-2">
+                                <span class="bg-white/20 backdrop-blur-sm text-xs px-3 py-1 rounded-full">${act.duration}</span>
+                                <span class="bg-cta-500 text-xs font-bold px-3 py-1 rounded-full">${act.difficulty}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-7 p-6 sm:p-10">
+                        <h3 class="font-heading font-black text-2xl sm:text-3xl text-selva-900 mb-4">${act.title}</h3>
+                        <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-6">${act.description}</p>
+                        
+                        <!-- Perfil del Aventurero (¿Es para ti?) -->
+                        <div class="bg-amber-50 border-l-4 border-cta-500 p-5 rounded-r-2xl mb-6">
+                            <h4 class="font-heading font-bold text-sm text-selva-900 uppercase flex items-center gap-2">
+                                <i class="fa-solid fa-heart-pulse text-cta-600"></i> Perfil del Aventurero (¿Es para ti?)
+                            </h4>
+                            <p class="text-xs sm:text-sm text-slate-700 mt-1.5 leading-relaxed">${act.profile}</p>
+                        </div>
+
+                        <!-- Inspiración Save The Waves & Temporada -->
+                        <div class="bg-sky-50 border border-sky-200 p-5 rounded-2xl">
+                            <h4 class="font-heading font-bold text-sm text-sky-950 flex items-center gap-2">
+                                <i class="fa-solid fa-earth-americas text-sky-600"></i> Conservación Costera (Inspiración Save The Waves) & Temporada
+                            </h4>
+                            <p class="text-xs text-slate-700 mt-1.5">${act.saveTheWaves.desc}</p>
+                            <p class="text-xs text-slate-700 mt-1"><strong>${act.saveTheWaves.ecosistema}</strong></p>
+                            <p class="text-xs font-bold text-sky-900 mt-1.5">${act.saveTheWaves.temporada}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Segunda fila: Itinerario (máx 8 hrs) + Equipo + Incluye/No Incluye + Guía NOM -->
+                <div class="border-t border-arena-200 p-6 sm:p-10 bg-arena-50/60 grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    
+                    <!-- Itinerario 1 Día -->
+                    <div class="lg:col-span-5 bg-white p-6 rounded-2xl border border-arena-200">
+                        <h4 class="font-heading font-extrabold text-lg text-selva-900 mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-route text-caribe-500"></i> Propuesta de Itinerario (1 Día)
+                        </h4>
+                        <div class="space-y-3 border-l-2 border-caribe-400 pl-4 ml-2">
+                            ${act.itinerary.map(item => `
+                                <div class="relative">
+                                    <span class="text-xs font-black text-cta-600 block">${item.time} hrs</span>
+                                    <p class="text-xs text-slate-700">${item.event}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <!-- Equipo Obligatorio vs Recomendado y Qué Incluye -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="bg-white p-6 rounded-2xl border border-arena-200">
+                            <div class="flex justify-between items-center mb-3">
+                                <h4 class="font-heading font-extrabold text-lg text-selva-900">Equipo Obligatorio vs. Recomendado</h4>
+                                <button onclick="navigateTo('blog')" class="text-xs font-bold text-cta-600 hover:underline">
+                                    Ver detalles NOM en Blog →
+                                </button>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                                <div class="p-3 bg-rose-50/70 rounded-xl border border-rose-200">
+                                    <strong class="text-rose-900 block mb-1.5"><i class="fa-solid fa-circle-exclamation mr-1"></i> Obligatorio (Seguridad NOM):</strong>
+                                    <ul class="space-y-1 text-slate-700">
+                                        ${act.mandatoryGear.map(g => `<li>• ${g}</li>`).join('')}
+                                    </ul>
+                                </div>
+                                <div class="p-3 bg-emerald-50/70 rounded-xl border border-emerald-200">
+                                    <strong class="text-emerald-900 block mb-1.5"><i class="fa-solid fa-suitcase mr-1"></i> Recomendado (Confort):</strong>
+                                    <ul class="space-y-1 text-slate-700">
+                                        ${act.recommendedGear.map(g => `<li>• ${g}</li>`).join('')}
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Qué Incluye / Qué No Incluye -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                            <div class="bg-white p-5 rounded-2xl border border-arena-200">
+                                <strong class="text-selva-900 text-sm block mb-2"><i class="fa-solid fa-check-circle text-emerald-600 mr-1"></i> ¿Qué Incluye?</strong>
+                                <ul class="space-y-1 text-slate-600">
+                                    ${act.included.map(i => `<li>• ${i}</li>`).join('')}
+                                </ul>
+                            </div>
+                            <div class="bg-white p-5 rounded-2xl border border-arena-200">
+                                <strong class="text-selva-900 text-sm block mb-2"><i class="fa-solid fa-times-circle text-rose-500 mr-1"></i> ¿Qué No Incluye?</strong>
+                                <ul class="space-y-1 text-slate-600">
+                                    ${act.notIncluded.map(n => `<li>• ${n}</li>`).join('')}
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Presentación del Guía Certificado NOM -->
+                        <div class="bg-selva-900 text-white p-6 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                            <div>
+                                <span class="text-xs font-bold uppercase text-caribe-400">Guía Especializado Asignado</span>
+                                <h5 class="font-heading font-bold text-base mt-0.5">${act.guide.name}</h5>
+                                <span class="text-xs text-amber-300 font-semibold block mb-1">${act.guide.reg}</span>
+                                <p class="text-xs text-arena-100 leading-relaxed">${act.guide.bio}</p>
+                            </div>
+                            <button onclick="bookDiscipline('${act.title}')" class="bg-cta-500 hover:bg-cta-600 text-white font-heading font-bold text-xs uppercase px-5 py-3 rounded-xl shrink-0 transition">
+                                Reservar Esta Ruta
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Redirigir a contacto preseleccionando la disciplina
+        function bookDiscipline(disciplineTitle) {
+            navigateTo('contacto');
+            const select = document.getElementById('form-discipline');
+            if (select) {
+                for (let i = 0; i < select.options.length; i++) {
+                    if (select.options[i].text.toLowerCase().includes(disciplineTitle.split(' ')[0].toLowerCase())) {
+                        select.selectedIndex = i;
+                        break;
+                    }
+                }
+            }
+        }
+
+        // Manejo del formulario de contacto sin alert()
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            const feedback = document.getElementById('form-feedback');
+            feedback.classList.remove('hidden');
+            event.target.reset();
+        }
+
+        // Inicialización al cargar la ventana
+        window.onload = function() {
+            renderCarousel();
+            selectActivity('buceo');
+        };
+    </script>
+</body>
+</html>
